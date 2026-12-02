@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Professioneel strijkwerk, op jouw moment af te geven en op te halen bij een handige locatie."
+    />
+    <title>IronBox — Meer tijd voor wat telt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --cobalt: #1f4bff;
+        --hi-vis: #d7ff00;
+        --ink: #10131a;
+        --white: #fff;
+        --mist: #f1f4ff;
+        --slate: #5b6472;
+        --line: #dce2f3;
+        --page-width: 1200px;
+        --radius-card: 28px;
+        --radius-control: 999px;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 10;
+        top: 12px;
+        left: 12px;
+        padding: 12px 18px;
+        transform: translateY(-160%);
+        border-radius: var(--radius-control);
+        background: var(--ink);
+        color: var(--white);
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .wrap {
+        width: min(calc(100% - 48px), var(--page-width));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 2;
+        background: var(--white);
+      }
+
+      .header-inner {
+        display: flex;
+        min-height: 88px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 23px;
+        font-weight: 850;
+        letter-spacing: -1.2px;
+      }
+
+      .brand-mark {
+        position: relative;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 11px 11px 11px 4px;
+        background: var(--cobalt);
+        color: var(--white);
+      }
+
+      .brand-mark::after {
+        position: absolute;
+        right: -2px;
+        bottom: -2px;
+        width: 10px;
+        height: 10px;
+        border: 2px solid var(--white);
+        border-radius: 50%;
+        background: var(--hi-vis);
+        content: "";
+      }
+
+      .brand-mark svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        color: #333946;
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      .main-nav a:not(.button):hover {
+        color: var(--cobalt);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: var(--radius-control);
+        background: var(--cobalt);
+        color: var(--white);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 750;
+        transition:
+          background-color 140ms ease,
+          transform 140ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: #1238dc;
+      }
+
+      .button svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .button-secondary {
+        border: 1px solid #c9d2ec;
+        background: var(--white);
+        color: var(--ink);
+      }
+
+      .button-secondary:hover {
+        background: var(--mist);
+      }
+
+      .hero {
+        overflow: hidden;
+        padding: 50px 0 76px;
+      }
+
+      .hero-grid {
+        display: grid;
+        min-height: 520px;
+        grid-template-columns: 0.96fr 1.04fr;
+        align-items: center;
+        gap: 46px;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        padding: 10px 0 20px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 24px;
+        color: var(--cobalt);
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        height: 3px;
+        border-radius: 2px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: "Manrope", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin-bottom: 22px;
+        font-size: clamp(50px, 5.8vw, 74px);
+        line-height: 1.02;
+      }
+
+      .headline-mark {
+        position: relative;
+        z-index: 0;
+        display: inline-block;
+        color: var(--cobalt);
+        white-space: nowrap;
+      }
+
+      .headline-mark::after {
+        position: absolute;
+        z-index: -1;
+        right: -5px;
+        bottom: 3px;
+        left: 0;
+        height: 13px;
+        transform: skewX(-12deg);
+        background: var(--hi-vis);
+        content: "";
+      }
+
+      .hero-lede {
+        max-width: 490px;
+        margin-bottom: 28px;
+        color: #3e4655;
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .micro-note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 22px 0 0;
+        color: var(--slate);
+        font-size: 13px;
+      }
+
+      .micro-note svg {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 auto;
+        color: var(--cobalt);
+      }
+
+      .hero-art {
+        position: relative;
+        min-height: 480px;
+        isolation: isolate;
+      }
+
+      .hero-art::before {
+        position: absolute;
+        z-index: -1;
+        top: 28px;
+        right: -48px;
+        width: 87%;
+        height: 88%;
+        transform: rotate(4deg);
+        border-radius: 45% 28px 30px 34px;
+        background: var(--cobalt);
+        content: "";
+      }
+
+      .hero-photo {
+        position: absolute;
+        top: 0;
+        right: 12px;
+        width: 83%;
+        height: 91%;
+        overflow: hidden;
+        border: 8px solid var(--white);
+        border-radius: 180px 24px 24px 24px;
+        background: #d9deea;
+        box-shadow: 0 20px 55px rgb(16 19 26 / 14%);
+        transform: rotate(-2deg);
+      }
+
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .photo-caption {
+        position: absolute;
+        right: 11%;
+        bottom: 3%;
+        z-index: 1;
+        display: flex;
+        max-width: 255px;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 19px;
+        transform: rotate(2deg);
+        border: 1px solid rgb(16 19 26 / 7%);
+        border-radius: 17px 17px 5px 17px;
+        background: var(--white);
+        box-shadow: 0 12px 30px rgb(16 19 26 / 15%);
+      }
+
+      .caption-icon {
+        display: grid;
+        width: 39px;
+        height: 39px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 13px;
+        background: var(--mist);
+        color: var(--cobalt);
+      }
+
+      .caption-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .photo-caption strong,
+      .photo-caption span {
+        display: block;
+      }
+
+      .photo-caption strong {
+        margin-bottom: 3px;
+        font-size: 13px;
+      }
+
+      .photo-caption span {
+        color: var(--slate);
+        font-size: 11px;
+      }
+
+      .hero-sticker {
+        position: absolute;
+        top: 32px;
+        left: 0;
+        display: grid;
+        width: 94px;
+        height: 94px;
+        place-items: center;
+        transform: rotate(-11deg);
+        border: 2px solid var(--white);
+        border-radius: 50%;
+        border: 2px solid var(--ink);
+        background: var(--hi-vis);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.15;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .trust-strip {
+        border-block: 1px solid var(--line);
+        background: #fbfcff;
+      }
+
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .trust-item {
+        display: flex;
+        min-height: 98px;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 26px;
+      }
+
+      .trust-item + .trust-item {
+        border-left: 1px solid var(--line);
+      }
+
+      .trust-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 14px 14px 14px 5px;
+        background: var(--mist);
+        color: var(--cobalt);
+      }
+
+      .trust-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .trust-item strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+
+      .trust-item span {
+        display: block;
+        color: var(--slate);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .section {
+        padding: 108px 0;
+      }
+
+      .section-heading {
+        max-width: 660px;
+        margin-bottom: 48px;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 16px;
+        font-size: clamp(40px, 5vw, 58px);
+        line-height: 1.02;
+      }
+
+      .section-heading p:last-child {
+        max-width: 530px;
+        margin-bottom: 0;
+        color: var(--slate);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .step {
+        position: relative;
+        min-height: 268px;
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        background: var(--white);
+      }
+
+      .step:nth-child(2) {
+        transform: translateY(18px);
+        border-color: transparent;
+        background: var(--mist);
+      }
+
+      .step-number {
+        display: inline-grid;
+        min-width: 48px;
+        height: 44px;
+        place-items: center;
+        margin-bottom: 36px;
+        padding-inline: 8px;
+        border-radius: 12px 12px 12px 3px;
+        background: var(--hi-vis);
+        color: var(--ink);
+        font-family: "Manrope", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .step h3 {
+        margin-bottom: 10px;
+        font-family: "Manrope", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .step p {
+        max-width: 300px;
+        margin-bottom: 0;
+        color: var(--slate);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .location-band {
+        position: relative;
+        overflow: hidden;
+        padding: 64px;
+        border-radius: 34px 34px 8px 34px;
+        background: var(--cobalt);
+        color: var(--white);
+      }
+
+      .location-band::after {
+        position: absolute;
+        top: -110px;
+        right: -32px;
+        width: 340px;
+        height: 340px;
+        transform: rotate(18deg);
+        border: 1px solid rgb(255 255 255 / 27%);
+        border-radius: 45% 20% 42% 24%;
+        box-shadow:
+          0 0 0 24px rgb(255 255 255 / 8%),
+          0 0 0 54px rgb(255 255 255 / 6%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .location-content {
+        position: relative;
+        z-index: 1;
+        max-width: 630px;
+      }
+
+      .location-band .eyebrow {
+        color: #fff;
+      }
+
+      .location-band .eyebrow::before {
+        background: var(--hi-vis);
+      }
+
+      .location-band h2 {
+        max-width: 570px;
+        margin-bottom: 16px;
+        font-size: clamp(40px, 5vw, 58px);
+        line-height: 1.02;
+      }
+
+      .location-band p:not(.eyebrow) {
+        max-width: 490px;
+        margin-bottom: 26px;
+        color: #e7ecff;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .location-band .button {
+        background: var(--white);
+        color: var(--cobalt);
+      }
+
+      .location-band .button:hover {
+        background: var(--mist);
+      }
+
+      .site-footer {
+        margin-top: 108px;
+        padding: 34px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .footer-note {
+        margin: 0;
+        color: var(--slate);
+        font-size: 12px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        color: #3e4655;
+        font-size: 12px;
+      }
+
+      @media (max-width: 800px) {
+        .wrap {
+          width: min(calc(100% - 36px), var(--page-width));
+        }
+
+        .header-inner {
+          min-height: 74px;
+        }
+
+        .main-nav {
+          gap: 18px;
+        }
+
+        .main-nav a:not(.button) {
+          display: none;
+        }
+
+        .hero {
+          padding: 34px 0 54px;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+
+        .hero-copy {
+          max-width: 650px;
+        }
+
+        .hero-art {
+          width: min(100%, 560px);
+          min-height: 430px;
+          margin-inline: auto;
+        }
+
+        .hero-art::before {
+          right: -12px;
+          width: 86%;
+        }
+
+        .hero-photo {
+          right: 20px;
+          width: 84%;
+        }
+
+        .trust-item {
+          align-items: flex-start;
+          padding: 18px 14px;
+        }
+
+        .trust-icon {
+          width: 36px;
+          height: 36px;
+        }
+
+        .trust-item strong {
+          font-size: 12px;
+        }
+
+        .trust-item span {
+          font-size: 11px;
+        }
+
+        .section {
+          padding: 76px 0;
+        }
+
+        .location-band {
+          padding: 46px 34px;
+        }
+
+        .site-footer {
+          margin-top: 76px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .wrap {
+          width: min(calc(100% - 32px), var(--page-width));
+        }
+
+        .brand {
+          font-size: 21px;
+        }
+
+        .main-nav .button {
+          min-height: 42px;
+          padding-inline: 16px;
+          font-size: 12px;
+        }
+
+        h1 {
+          max-width: 420px;
+          font-size: clamp(46px, 13vw, 62px);
+        }
+
+        .hero-lede {
+          font-size: 16px;
+        }
+
+        .hero-actions {
+          align-items: stretch;
+        }
+
+        .hero-actions .button {
+          flex: 1 1 100%;
+        }
+
+        .hero-art {
+          min-height: 340px;
+        }
+
+        .hero-art::before {
+          top: 20px;
+          height: 86%;
+        }
+
+        .hero-photo {
+          width: 88%;
+          height: 90%;
+          border-width: 6px;
+          border-top-left-radius: 125px;
+        }
+
+        .hero-sticker {
+          top: 12px;
+          width: 76px;
+          height: 76px;
+          font-size: 10px;
+        }
+
+        .photo-caption {
+          right: 2%;
+          bottom: -1%;
+          max-width: 220px;
+          padding: 11px 13px;
+        }
+
+        .caption-icon {
+          width: 34px;
+          height: 34px;
+        }
+
+        .trust-grid {
+          grid-template-columns: 1fr;
+          padding-block: 8px;
+        }
+
+        .trust-item {
+          min-height: 74px;
+          align-items: center;
+          padding: 12px 2px;
+        }
+
+        .trust-item + .trust-item {
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+
+        .trust-item strong {
+          font-size: 13px;
+        }
+
+        .trust-item span {
+          font-size: 12px;
+        }
+
+        .section {
+          padding: 66px 0;
+        }
+
+        .section-heading {
+          margin-bottom: 30px;
+        }
+
+        .section-heading h2,
+        .location-band h2 {
+          font-size: 42px;
+        }
+
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .step,
+        .step:nth-child(2) {
+          min-height: 0;
+          padding: 22px;
+          transform: none;
+        }
+
+        .step-number {
+          margin-bottom: 22px;
+        }
+
+        .location-band {
+          padding: 34px 24px;
+          border-top-right-radius: 28px;
+        }
+
+        .location-band::after {
+          top: -150px;
+          right: -220px;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ga naar de inhoud</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="IronBox startpagina">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 8.5h14l-1 11H6l-1-11Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M8 8.5V6a4 4 0 0 1 8 0v2.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M9 13h6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span>ironbox</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Hoofdnavigatie">
+          <a href="#hoe-werkt-het">Hoe werkt het?</a>
+          <a href="#locaties">Locaties</a>
+          <a class="button" href="#locaties">
+            Vind jouw box
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M4 10h12m-5-5 5 5-5 5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Strijkwerk, uit je hoofd</p>
+            <h1 id="hero-title">
+              Meer tijd voor wat <span class="headline-mark">telt.</span>
+            </h1>
+            <p class="hero-lede">
+              Geef je was af bij een handige locatie. Wij zorgen voor
+              professioneel strijkwerk en laten je weten wanneer je ze weer
+              kunt ophalen.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#locaties">
+                Vind jouw box
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 10h12m-5-5 5 5-5 5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a class="button button-secondary" href="#hoe-werkt-het">
+                Zo werkt het
+              </a>
+            </div>
+            <p class="micro-note">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 18s6-5.3 6-10a6 6 0 1 0-12 0c0 4.7 6 10 6 10Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                />
+                <circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+              Jij kiest de locatie die in jouw dag past.
+            </p>
+          </div>
+
+          <div class="hero-art" aria-label="Wasgoed klaar om afgegeven te worden">
+            <div class="hero-photo">
+              <img
+                src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                alt="Opgevouwen wasgoed in een lichte, huiselijke ruimte"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="hero-sticker" aria-hidden="true">
+              Meer<br />ruimte<br />in je dag
+            </div>
+            <div class="photo-caption">
+              <span class="caption-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 7h14v13H5zM8 7V5h8v2m-8 5h8m-8 4h5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span>
+                <strong>Afgeven wanneer het jou past</strong>
+                <span>Ophalen bij dezelfde locatie</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="De IronBox belofte">
+        <div class="wrap trust-grid">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 3v3m0 12v3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1M3 12h3m12 0h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+              </svg>
+            </span>
+            <span>
+              <strong>Past in jouw planning</strong>
+              <span>Kies een locatie met passende openingsuren.</span>
+            </span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M5 5h14v11H9l-4 3V5Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M8 9h8m-8 3h5"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <span>
+              <strong>Je blijft op de hoogte</strong>
+              <span>Volg de voortgang van je bestelling.</span>
+            </span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 8h16v12H4zM8 8V5h8v3m-8 5h8"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span>
+              <strong>Terug op dezelfde plek</strong>
+              <span>Haal je was op waar je ze afgaf.</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="hoe-werkt-het" aria-labelledby="steps-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Minder geregel. Meer gedaan.</p>
+            <h2 id="steps-title">Drie stappen. Strijkwerk geregeld.</h2>
+            <p>
+              Geen afspraak aan je voordeur. Breng je was naar een handige box
+              en volg wat er gebeurt, van afgifte tot ophalen.
+            </p>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <span class="step-number">01</span>
+              <h3>Kies jouw locatie</h3>
+              <p>
+                Vind een afgiftepunt dat bij je route past en bekijk de
+                beschikbare boxcapaciteit.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step-number">02</span>
+              <h3>Geef je was af</h3>
+              <p>
+                Je krijgt een toegangscode en duidelijke instructies voor het
+                plaatsen van je was.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step-number">03</span>
+              <h3>Haal fris gestreken op</h3>
+              <p>
+                We laten je weten wanneer je bestelling klaarstaat. Je haalt
+                ze op bij dezelfde locatie.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="locaties" aria-labelledby="location-title">
+        <div class="location-band">
+          <div class="location-content">
+            <p class="eyebrow">Een plek dichtbij</p>
+            <h2 id="location-title">Strijken hoeft niet in je agenda te passen.</h2>
+            <p>
+              Kies een afgiftepunt op basis van je buurt, de openingsuren en
+              beschikbare ruimte. Jij brengt en haalt op wanneer het jou past.
+            </p>
+            <a class="button" href="#top">
+              Ontdek IronBox
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 10h12m-5-5 5 5-5 5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top" aria-label="IronBox startpagina">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 8.5h14l-1 11H6l-1-11Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M8 8.5V6a4 4 0 0 1 8 0v2.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span>ironbox</span>
+        </a>
+        <p class="footer-note">Meer tijd voor wat telt.</p>
+        <nav class="footer-links" aria-label="Voettekst">
+          <a href="#hoe-werkt-het">Hoe werkt het?</a>
+          <a href="#locaties">Locaties</a>
+          <a href="#top">Terug naar boven</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
